@@ -1,9 +1,9 @@
 'use client';
 
 // react
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-//clsx
+// clsx
 import clsx from 'clsx';
 
 // swiper
@@ -15,14 +15,17 @@ import 'swiper/css';
 import 'swiper/css/effect-fade';
 import 'swiper/css/navigation';
 
+// media query
 import { useMediaQuery } from 'react-responsive';
 
-// server actions
-import { getProducts } from './getProducts';
+// frontend mock data
+import { products as allProducts, Product } from '@/data/products';
 
 // types
-import { Product } from '@/lib/shopify/types';
-import { Collection } from '.';
+export type Collection = {
+  handle: string;
+  title: string;
+};
 
 // components
 import ProductCard from '../../product/ProductCard';
@@ -32,25 +35,20 @@ const Slider = ({ collection }: { collection: Collection }) => {
 
   const [products, setProducts] = useState<Product[]>([]);
 
-  // swiper
+  // swiper state
   const [isStart, setIsStart] = useState(false);
   const [isEnd, setIsEnd] = useState(false);
   const swiper = useRef<SwiperClass | null>(null);
 
-  const updateProducts = useCallback(async (collection: Collection) => {
-    try {
-      setProducts(await getProducts(collection));
-    } catch (e) {
-      console.error(e);
-    }
-  }, []);
-
+  // frontend-only: filter products by collection handle
   useEffect(() => {
-    updateProducts(collection);
-  }, [collection, updateProducts]);
+    const filtered = allProducts.filter((p) => p.collection === collection.handle);
+    setProducts(filtered);
+  }, [collection]);
 
+  // reset swiper to first slide whenever products change
   useEffect(() => {
-    swiper.current && swiper.current.slideTo(0, 0);
+    swiper.current?.slideTo(0, 0);
   }, [products]);
 
   return (
@@ -62,21 +60,11 @@ const Slider = ({ collection }: { collection: Collection }) => {
         slidesOffsetBefore={16}
         slidesOffsetAfter={16}
         breakpoints={{
-          768: {
-            spaceBetween: 32,
-            slidesOffsetBefore: 32,
-            slidesOffsetAfter: 32
-          },
-          1024: {
-            spaceBetween: 32,
-            slidesOffsetBefore: 0,
-            slidesOffsetAfter: 0
-          }
+          768: { spaceBetween: 32, slidesOffsetBefore: 32, slidesOffsetAfter: 32 },
+          1024: { spaceBetween: 32, slidesOffsetBefore: 0, slidesOffsetAfter: 0 }
         }}
         navigation={{ nextEl: 'swiper-button-next', prevEl: 'swiper-button-prev' }}
-        onSwiper={(s) => {
-          swiper.current = s;
-        }}
+        onSwiper={(s) => (swiper.current = s)}
         onSlidesUpdated={(s) => {
           setIsEnd(s.isEnd);
           setIsStart(s.isBeginning);
@@ -97,6 +85,8 @@ const Slider = ({ collection }: { collection: Collection }) => {
           </SwiperSlide>
         ))}
       </Swiper>
+
+      {/* navigation buttons */}
       <button
         className={clsx(
           'absolute -right-[5%] top-[180px] hidden font-[swiper-icons] text-[40px] transition-all duration-300 will-change-transform lg:block',
@@ -110,6 +100,7 @@ const Slider = ({ collection }: { collection: Collection }) => {
       >
         next
       </button>
+
       <button
         className={clsx(
           'absolute -left-[5%] top-[180px] hidden font-[swiper-icons] text-[40px] transition-all duration-300 will-change-transform lg:block',
@@ -128,3 +119,5 @@ const Slider = ({ collection }: { collection: Collection }) => {
 };
 
 export default Slider;
+
+

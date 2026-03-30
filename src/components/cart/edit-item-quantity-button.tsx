@@ -1,8 +1,8 @@
 'use client';
 
-import { updateItemQuantity } from '@/components/cart/actions';
 import LoadingDots from '@/components/common/loading-dots';
-import type { CartItem } from '@/lib/shopify/types';
+import type { CartItem } from '@/lib/cart-store';
+import { updateItemQuantity } from '@/lib/cart-store';
 import { MinusIcon, PlusIcon } from '@heroicons/react/24/outline';
 import clsx from 'clsx';
 import { useFormState, useFormStatus } from 'react-dom';
@@ -19,7 +19,7 @@ function SubmitButton({ type }: { type: 'plus' | 'minus' }) {
       aria-label={type === 'plus' ? 'Increase item quantity' : 'Reduce item quantity'}
       aria-disabled={pending}
       className={clsx(
-        'ease flex h-full min-w-[36px] max-w-[36px] flex-none items-center justify-center rounded-full px-2 transition-all duration-200 hover:scale-110 hover:text-veryDarkPurple',
+        'ease flex h-full min-w-[36px] max-w-[36px] flex-none items-center justify-center rounded-full px-2 transition-all duration-200 hover:text-veryDarkPurple hover:scale-110',
         {
           'cursor-not-allowed': pending,
           'ml-auto': type === 'minus'
@@ -55,3 +55,5 @@ export function EditItemQuantityButton({ item, type }: { item: CartItem; type: '
     </form>
   );
 }
+
+

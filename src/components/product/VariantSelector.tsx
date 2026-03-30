@@ -8,7 +8,7 @@ import clsx from 'clsx';
 import { createUrl } from '@/lib/utils';
 
 // types
-import { ProductOption } from '@/lib/shopify/types';
+import { ProductOption } from '@\/lib\/shopify-mock/types';
 import { Combination } from './ProductDescription';
 
 export function VariantSelector({
@@ -22,7 +22,7 @@ export function VariantSelector({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const hasNoOptionsOrJustOneOption =
-    !options.length || (options.length === 1 && options[0]?.values.length === 1);
+    !options?.length || (options?.length === 1 && options[0]?.values?.length === 1);
 
   if (hasNoOptionsOrJustOneOption) {
     return null;
@@ -93,3 +93,5 @@ export function VariantSelector({
     </dl>
   ));
 }
+
+

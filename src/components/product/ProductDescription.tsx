@@ -7,7 +7,7 @@ import { useMemo } from 'react';
 import { AddToCart } from '../cart/add-to-cart';
 
 // types
-import { Product } from '@/lib/shopify/types';
+import { Product } from '@/lib/shopify-mock';
 import { useSearchParams } from 'next/navigation';
 import { VariantSelector } from './VariantSelector';
 export type Combination = {

@@ -39,7 +39,7 @@ function SortFilterItem({ item }: { item: SortFilterItem }) {
     pathname,
     new URLSearchParams({
       ...(q && { q }),
-      ...(item.slug && item.slug.length && { sort: item.slug })
+      ...(item.slug && item.slug?.length && { sort: item.slug })
     })
   );
   const DynamicTag = active ? 'p' : Link;
@@ -62,3 +62,5 @@ function SortFilterItem({ item }: { item: SortFilterItem }) {
 export function FilterItem({ item }: { item: ListItem }) {
   return 'path' in item ? <PathFilterItem item={item} /> : <SortFilterItem item={item} />;
 }
+
+

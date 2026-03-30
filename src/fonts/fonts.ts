@@ -5,3 +5,5 @@ export const lora = Lora({
   variable: '--lora'
 });
 export const quicksand = Quicksand({ subsets: ['latin'], variable: '--quicksand' });
+
+

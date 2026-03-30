@@ -1,5 +1,5 @@
 // shopify
-import { getProductRecommendations } from '@/lib/shopify';
+import { getProductRecommendations } from '@\/lib\/shopify-mock';
 
 // components
 import ProductCard from '@/components/product/ProductCard';
@@ -23,3 +23,5 @@ const RecommendedItems = async ({ productId }: { productId: string }) => {
 };
 
 export default RecommendedItems;
+
+

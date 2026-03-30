@@ -1,60 +1,34 @@
 'use client';
 
+import { Menu as MenuType } from '@/lib/shopify-mock/types';
 import Link from 'next/link';
-
-import { Menu } from '@/lib/shopify/types';
 import SubMenu from './SubMenu';
 
-const Menu = ({ menu }: { menu: Menu[] }) => {
+const Menu = ({ menu }: { menu: MenuType[] }) => {
   return (
     <>
-      {menu.length ? (
+      {menu?.length ? (
         <ul className="hidden h-full gap-[16px] text-base font-medium text-veryDarkPurple md:flex md:items-center lg:gap-[24px] lg:text-[18px] xl:gap-[48px]">
-          {menu.map((item: Menu) => (
-            <li
-              key={item.title}
-              className="h-full"
-              onMouseLeave={(e) => {
-                if (
-                  !item.items.length ||
-                  (e.relatedTarget as HTMLElement).parentElement === e.currentTarget
-                )
-                  return;
-                ((e.currentTarget as HTMLLIElement).lastChild as HTMLDivElement).classList.add(
-                  'opacity-0',
-                  'pointer-events-none',
-                  '[&_.fade-up]:animate-fadeOut',
-                  '[&_.fade-up-delay]:animate-fadeOut'
-                );
-              }}
-            >
+          {menu.map((item: MenuType) => (
+            <li key={item.title} className="h-full">
+              {/* ✅ Only render Link if path exists, otherwise fallback to "#" */}
               <Link
-                href={item.path}
+                href={item.path ?? '#'}
                 className="header-link flex items-center justify-center transition-all duration-300 will-change-transform"
-                onMouseEnter={(e) => {
-                  if (!item.items.length) return;
-                  const containerElement = (e.target as HTMLAnchorElement)
-                    .nextSibling as HTMLDivElement;
-                  if (!containerElement || !containerElement.classList.contains('opacity-0'))
-                    return;
-                  containerElement.classList.remove(
-                    'opacity-0',
-                    'pointer-events-none',
-                    '[&_.fade-up]:animate-fadeOut',
-                    '[&_.fade-up-delay]:animate-fadeOut',
-                    '[&_.fade-up]:animate-fadeUp',
-                    '[&_.fade-up-delay]:animate-fadeUpDelay'
-                  );
-                  void containerElement.offsetHeight;
-                  containerElement.classList.add(
-                    '[&_.fade-up]:animate-fadeUp',
-                    '[&_.fade-up-delay]:animate-fadeUpDelay'
-                  );
-                }}
               >
                 {item.title}
               </Link>
-              {item.items.length > 0 && <SubMenu items={item.items} parent={item.title} />}
+
+              {/* ✅ Optional chaining to prevent crashes */}
+              {item.items?.length > 0 && (
+                <SubMenu
+                  items={item.items.map((subItem) => ({
+                    ...subItem,
+                    path: subItem.path ?? '#' // fallback for subItems
+                  }))}
+                  parent={item.title}
+                />
+              )}
             </li>
           ))}
         </ul>

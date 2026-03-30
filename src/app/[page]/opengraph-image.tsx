@@ -1,5 +1,7 @@
+'use client';
+
 import OpengraphImage from '@/components/common/opengraph-image';
-import { getPage } from '@/lib/shopify';
+import { getPage } from '@/lib/shopify-mock';
 
 export const runtime = 'edge';
 

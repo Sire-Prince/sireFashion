@@ -27,17 +27,17 @@ export const runtime = 'edge';
 
 export const metadata = {
   description: 'Clothing store e-commerce website by Rashid Shamloo',
-  keywords: ['rumusha', 'clothing', 'store', 'clothing store', 'e-commerce', 'rashid shamloo'],
+  keywords: ['sireFashion', 'clothing', 'store', 'clothing store', 'e-commerce', 'rashid shamloo'],
   openGraph: {
     type: 'website',
     locale: 'en_US',
     url: '/',
-    title: 'Rumusha',
-    siteName: 'Rumusha',
+    title: 'sireFashion',
+    siteName: 'sireFashion',
     description: 'Clothing store e-commerce website by Rashid Shamloo',
     images: {
       url: '/images/screenshots/home.webp',
-      alt: 'Rumusha by Rashid Shamloo',
+      alt: 'sireFashion by Rashid Shamloo',
       width: 1200,
       height: 660,
       type: 'image/webp',

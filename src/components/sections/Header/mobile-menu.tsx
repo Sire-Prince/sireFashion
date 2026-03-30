@@ -5,11 +5,15 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Fragment, useEffect, useState } from 'react';
 
-import { Menu } from '@/lib/shopify/types';
+import { MenuItem } from '@/lib/shopify-mock'; // <-- type for menu item
 import { Spin as Hamburger } from 'hamburger-react';
 import Search from './search';
 
-export default function MobileMenu({ menu }: { menu: Menu[] }) {
+interface MobileMenuProps {
+  menu: MenuItem[];
+}
+
+export default function MobileMenu({ menu }: MobileMenuProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
@@ -17,13 +21,11 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 768) {
-        setIsOpen(false);
-      }
+      if (window.innerWidth > 768) setIsOpen(false);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, [isOpen]);
+  }, []);
 
   useEffect(() => {
     setIsOpen(false);
@@ -39,8 +41,10 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
           size={30}
         />
       </div>
+
       <Transition show={isOpen}>
         <Dialog onClose={closeMobileMenu} className="relative z-50">
+          {/* Backdrop */}
           <Transition.Child
             as={Fragment}
             enter="transition-all ease-in-out duration-300"
@@ -52,6 +56,8 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
           >
             <div className="fixed inset-0 bg-black/30" aria-hidden="true" />
           </Transition.Child>
+
+          {/* Panel */}
           <Transition.Child
             as={Fragment}
             enter="transition-all ease-in-out duration-300"
@@ -61,8 +67,9 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
             leaveFrom="translate-x-0"
             leaveTo="translate-x-[-100%]"
           >
-            <Dialog.Panel className="fixed bottom-0 left-0 right-0 top-0 flex h-full w-full flex-col bg-white/70 pb-6 backdrop-blur-lg ">
+            <Dialog.Panel className="fixed inset-0 flex h-full w-full flex-col bg-white/70 pb-6 backdrop-blur-lg">
               <div className="px-4 pb-4 pt-2">
+                {/* Close Hamburger */}
                 <div className="mb-4 text-darkPurple">
                   <Hamburger
                     toggled={isOpen}
@@ -72,20 +79,29 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
                   />
                 </div>
 
+                {/* Search */}
                 <div className="mb-4 w-full">
                   <Search />
                 </div>
-                {menu.length ? (
+
+                {/* Menu items */}
+                {menu?.length > 0 && (
                   <ul className="flex w-full flex-col">
-                    {menu.map((item: Menu) => (
+                    {menu.map((item) => (
                       <li
                         className="py-2 text-xl font-semibold text-darkPurple transition-colors"
                         key={item.title}
                       >
-                        <Link href={item.path} onClick={closeMobileMenu} className="hover-line">
+                        <Link
+                          href={item.path || '#'}
+                          onClick={closeMobileMenu}
+                          className="hover-line"
+                        >
                           {item.title}
                         </Link>
-                        {item.items.length > 0 && (
+
+                        {/* Check if sub-items exist */}
+                        {item.items && item.items?.length > 0 && (
                           <ul className="ml-4 mt-2 flex w-full flex-col">
                             {item.items.map((subItem) => (
                               <li
@@ -93,7 +109,7 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
                                 key={subItem.title}
                               >
                                 <Link
-                                  href={subItem.path}
+                                  href={subItem.path || '#'}
                                   onClick={closeMobileMenu}
                                   className="hover-line"
                                 >
@@ -106,7 +122,7 @@ export default function MobileMenu({ menu }: { menu: Menu[] }) {
                       </li>
                     ))}
                   </ul>
-                ) : null}
+                )}
               </div>
             </Dialog.Panel>
           </Transition.Child>

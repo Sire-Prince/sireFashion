@@ -1,7 +1,7 @@
 'use client';
 
-import { addItem } from '@/components/cart/actions';
-import { ProductVariant } from '@/lib/shopify/types';
+import { addItem } from '@/lib/cart-store';
+import { ProductVariant } from '@\/lib\/shopify-mock/types';
 import clsx from 'clsx';
 import { useSearchParams } from 'next/navigation';
 import { useFormState, useFormStatus } from 'react-dom';
@@ -75,7 +75,7 @@ export function AddToCart({
 }) {
   const [message, formAction] = useFormState(addItem, null);
   const searchParams = useSearchParams();
-  const defaultVariantId = variants.length === 1 ? variants[0]?.id : undefined;
+  const defaultVariantId = variants?.length === 1 ? variants[0]?.id : undefined;
   const variant = variants.find((variant: ProductVariant) =>
     variant.selectedOptions.every(
       (option) => option.value === searchParams.get(option.name.toLowerCase())
@@ -93,3 +93,5 @@ export function AddToCart({
     </form>
   );
 }
+
+

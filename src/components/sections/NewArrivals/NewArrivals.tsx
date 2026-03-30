@@ -1,5 +1,5 @@
 // shopify
-import { getProducts } from '@/lib/shopify';
+import { getProducts } from '@\/lib\/shopify-mock';
 
 // components
 import ProductList from './ProductList';
@@ -22,3 +22,5 @@ const NewArrivals = async () => {
 };
 
 export default NewArrivals;
+
+

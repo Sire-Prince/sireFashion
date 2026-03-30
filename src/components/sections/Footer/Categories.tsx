@@ -2,7 +2,7 @@
 import Link from 'next/link';
 
 // shopify
-import { getMenu } from '@/lib/shopify';
+import { getMenu } from '@\/lib\/shopify-mock';
 
 const Categories = async () => {
   const menu = await getMenu('main-menu');
@@ -31,3 +31,5 @@ const Categories = async () => {
 };
 
 export default Categories;
+
+

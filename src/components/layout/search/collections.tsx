@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { Suspense } from 'react';
 
-import { getCollections } from '@/lib/shopify';
+import { getCollections } from '@\/lib\/shopify-mock';
 import FilterList from './filter';
 
 async function CollectionList() {
@@ -35,3 +35,5 @@ export default function Collections() {
     </Suspense>
   );
 }
+
+

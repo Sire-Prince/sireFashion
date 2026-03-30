@@ -3,10 +3,7 @@
 import { useMediaQuery } from 'react-responsive';
 
 // components
-import ProductCard from '@/components/product/ProductCard';
-
-// types
-import { Product } from '@/lib/shopify/types';
+import ProductCard, { Product } from '@/components/product/ProductCard';
 
 const ProductList = ({ products }: { products: Product[] }) => {
   const isLg = useMediaQuery({ query: '(min-width: 1024px)' });
@@ -20,3 +17,5 @@ const ProductList = ({ products }: { products: Product[] }) => {
 };
 
 export default ProductList;
+
+
